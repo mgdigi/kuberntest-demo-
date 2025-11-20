@@ -1,0 +1,33 @@
+apiVersion: apps/v1            # Version de l'API pour le type Deployment (stable depuis Kubernetes 1.9+)
+kind: Deployment               # Type de ressource : Deployment (gère le déploiement et le cycle de vie des pods)
+metadata:                       # INFORMATIONS sur la ressource (nom, labels, etc.)
+  name: demo-kub-deployment   
+  labels:
+    app: demo-kub              # Label pour identifier ce Deployment, utilisé par les Services pour le sélectionner
+spec:        # specification 
+  replicas: 2                 # Nombre de pods identiques que tu veux lancer
+  selector:                    # Comment Kubernetes sait quels pods appartiennent à ce Deployment
+    matchLabels:
+      app: demo-kub
+  template:                    # Template des pods créés par ce Deployment
+    metadata:
+      labels:
+        app: demo-kub          # Labels du pod, doivent correspondre au selector
+    spec:                        
+      containers:               # Liste des conteneurs dans le pod
+      - name: demo-kub          # Nom du conteneur (interne au pod)
+        image: demo-kub         # Image Docker à utiliser
+        imagePullPolicy: Never  # Ne pas chercher l'image dans Docker Hub, utiliser l'image locale (utile avec k3d)
+        ports:
+        - containerPort: 3000   # Port sur lequel le conteneur écoute
+        env:                     # Variables d'environnement injectées dans le conteneur
+        - name: APP_ENV
+          valueFrom:
+            configMapKeyRef:
+              name: demo-config   # Nom du ConfigMap à utiliser
+              key: APP_ENV       # Clé dans le ConfigMap
+        - name: SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: demo-secret   # Nom du Secret à utiliser
+              key: SECRET_KEY     # Clé dans le Secret

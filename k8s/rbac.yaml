@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: demo-service-account     # Crée un compte de service pour ton application
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: demo-role
+rules:
+- apiGroups: [""]               # Accès aux ressources "core" (pods, services, etc.)
+  resources: ["pods", "services"]
+  verbs: ["get", "list", "watch"]  # Autorisations sur ces ressources
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: demo-role-binding
+subjects:
+- kind: ServiceAccount
+  name: demo-service-account       # Le compte de service lié à ce Role
+roleRef:
+  kind: Role
+  name: demo-role
+  apiGroup: rbac.authorization.k8s.io

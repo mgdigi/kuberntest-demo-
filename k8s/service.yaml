@@ -1,0 +1,32 @@
+apiVersion: v1                 # Version de l'API pour le type Service
+kind: Service                  # Type de ressource : Service (expose les pods au réseau)
+metadata:
+  name: demo-kub-service       # Nom unique du service
+spec:
+  type: LoadBalancer           # Type LoadBalancer pour exposer le service à l'extérieur du cluster
+  selector:
+    app: demo-kub              # Sélectionne les pods avec ce label
+  ports:
+    - port: 90                 # Port externe du service (celui que tu tapes dans le navigateur)
+      targetPort: 3000         # Port interne du pod ciblé
+      protocol: TCP
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

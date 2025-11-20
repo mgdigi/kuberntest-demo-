@@ -1,0 +1,16 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-only-service
+spec:
+  podSelector:
+    matchLabels:
+      app: demo-kub           # Cette politique s’applique aux pods du label "app=demo-kub"
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: demo-kub       # Seuls les pods du même label peuvent communiquer avec eux
+    ports:
+    - protocol: TCP
+      port: 3000               # Seuls les pods autorisés peuvent accéder au port 3000

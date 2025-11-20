@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1  # API pour les Ingress (gestion du routage HTTP)
+kind: Ingress                     # Type Ingress (exposer des services via HTTP/S)
+metadata:
+  name: demo-ingress               # Nom unique
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /  # Réécrit le chemin vers la racine
+spec:
+  rules:
+  - host: demo.local                # Domaine local pour accéder à ton service
+    http:
+      paths:
+      - path: /                     # Chemin à router
+        pathType: Prefix
+        backend:
+          service:
+            name: demo-kub-service  # Nom du service cible
+            port:
+              number: 90           # Port cible du service
